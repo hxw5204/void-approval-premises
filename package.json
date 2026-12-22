@@ -1,0 +1,24 @@
+{
+  "description": "VOID premise engine: approvals bound to machine-checkable premises. Pure functions, zero dependencies, Forge-ready.",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "void-premise-engine",
+  "private": true,
+  "scripts": {
+    "benchmark": "node benchmark/run.js",
+    "demo": "node demo/run-demo.js",
+    "test": "VOID_QUIET_LOGS=1 node --test 'test/*.test.js'",
+    "verify": "node verify-submission.mjs",
+    "live-proof": "node live-proof.mjs",
+    "panel:build": "npm --prefix static run build",
+    "panel:test": "npm --prefix static test"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/resolver": "^1.8.0"
+  }
+}

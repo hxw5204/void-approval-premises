@@ -1,0 +1,19 @@
+{
+  "name": "void-panel",
+  "private": true,
+  "version": "0.1.0",
+  "description": "VOID Forge Custom UI issue panel (single-file build, no external assets)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check",
+    "test": "node smoke.mjs"
+  },
+  "dependencies": {
+    "@forge/bridge": "^7.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0"
+  }
+}

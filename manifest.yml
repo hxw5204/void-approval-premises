@@ -1,0 +1,63 @@
+# VOID Forge manifest — provision-ready.
+# Only app.id needs the value `forge create` / `forge register` generates.
+# 2026-12-19 (Duet + Phoenix, Codegeist submission): the rovo:agent,
+# rovo:mcp and action modules were removed for this submission — none of
+# those surfaces was invoked live, and unclaimed modules only add scopes
+# and questions. The backend handlers stay in src (tested, unwired);
+# restore the modules post-contest together with live evidence and the
+# app.rovo metadata the CLI schema currently rejects.
+app:
+  id: ari:cloud:ecosystem::app/965d300b-b5d1-4b95-a1e3-538ede345a50
+  runtime:
+    name: nodejs22.x
+
+modules:
+  jira:issuePanel:
+    - key: void-panel
+      resource: main
+      resolver:
+        function: resolver
+      title: VOID — approval premises
+      icon: icon.svg
+  trigger:
+    - key: issue-updated
+      function: on-issue-updated
+      events:
+        - avi:jira:updated:issue
+    - key: page-updated
+      function: on-page-updated
+      events:
+        - avi:confluence:updated:page
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: on-issue-updated
+      handler: index.onIssueUpdated
+    - key: on-page-updated
+      handler: index.onPageUpdated
+resources:
+  - key: main
+    path: static/void-panel
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:confluence-content.all
+    - read:confluence-content.summary
+    # seedDemo creates the demo spec page and discovers a space for it.
+    - write:confluence-content
+    - read:confluence-space.summary
+    - read:page:confluence
+    - read:space:confluence
+    - write:page:confluence
+    - delete:page:confluence
+    # Shared state lives in Forge App Properties (site-scoped, CG-47):
+    # KVS is partitioned per product installation, so the Confluence
+    # page trigger could not see what the Jira panel stored. Adding
+    # these two scopes is a major-version change: it needs approval on
+    # deploy (forge deploy -> forge install --upgrade) per installation.
+    - read:app-data:jira
+    - write:app-data:jira
+    # Kept only for legacy KVS migration reads (pre-CG-47 records).
+    - storage:app
