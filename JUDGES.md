@@ -14,7 +14,7 @@ reasons stop being true.
 > night) the panel checks passed on KAN-7 and CLSD-9, and a spec
 > edit made with no panel open voided KAN-7 in the production log
 > (2026-12-21 23:51:53 CST). The seeded issue key is
-> site-dependent — the panel prints yours, as a link. On the submitted build (production v2.6.0, 2026-12-22) the full walk ran again on the judgetest site — valid, a typo-only edit, a $900 edit, a void at $5,000, a heal on rollback, and an unbound issue — and a separate confirmation pass made with no panel open voided KAN-7 through the page trigger alone and healed it on rollback (production log: 2026-12-22T15:45:12.967Z, origin trigger.page, storedVerdict void → valid, chainLength 13).
+> site-dependent — the panel prints yours, as a link. On 2026-12-22 the full walk ran again on the judgetest site on the morning build (production v2.5.0) — valid, a typo-only edit, a $900 edit, a void at $5,000, a heal on rollback, and an unbound issue — and on the submitted build (production v2.6.0) a confirmation pass made with no panel open voided KAN-7 through the page trigger alone and healed it on rollback (production log: 2026-12-22T15:45:12.967Z, origin trigger.page, storedVerdict void → valid, chainLength 13). The only code change between v2.5.0 and v2.6.0 is the G1 partial-read refusal, which does not touch the walk's normal-value flows.
 
 ## Install
 
